@@ -113,21 +113,20 @@
   </ul>
   <p>Ces données restent dans l’espace de stockage privé de l’application. Le blocage des numéros de démarchage compare simplement le début d’un numéro à une liste de préfixes intégrée à l’application : aucune base de données externe n’est consultée.</p>
 
-  <h2>Statistiques anonymes facultatives</h2>
+    <h2>Statistiques anonymes facultatives</h2>
   <p>L’application te demande si tu veux participer. Tu peux refuser : le blocage fonctionne exactement de la même façon. Tu peux changer d’avis à tout moment avec l’interrupteur « Participer à l’amélioration » de l’écran principal.</p>
-  <p>Si tu acceptes, chaque fois qu’un appel est bloqué par la liste des numéros de démarchage, l’application envoie :</p>
+  <p>Si tu acceptes, l’application utilise des services Firebase de Google (Authentication, Cloud Firestore et Analytics). Chaque fois qu’un appel est bloqué par la liste des numéros de démarchage, elle envoie :</p>
   <ul>
-    <li>le début du numéro (l’indicatif du pays et les trois chiffres suivants, par exemple +33162), qui désigne une plage de numéros et jamais un numéro complet ;</li>
-    <li>le pays correspondant (France, Espagne ou autre) ;</li>
-    <li>un identifiant aléatoire propre à cette installation, qui permet de distinguer les téléphones entre eux sans savoir qui tu es ;</li>
-    <li>la date et l’heure.</li>
+    <li>les quatre premiers chiffres du numéro (par exemple 0162), qui désignent une plage de numéros et jamais un numéro complet ;</li>
+    <li>le type d’événement (appel de démarchage bloqué), la date et l’heure ;</li>
+    <li>un identifiant anonyme propre à cette installation, qui permet de distinguer les téléphones entre eux sans savoir qui tu es.</li>
   </ul>
+  <p>Elle tient aussi, pour chaque installation, un compteur d’appels de démarchage bloqués et la date de dernière activité. Firebase Analytics collecte en outre des statistiques techniques d’utilisation, comme la version de l’application, le modèle du téléphone, la version d’Android, la langue et le pays approximatif, rattachées à un identifiant d’installation.</p>
   <p>Ne sont jamais envoyés : les numéros complets, les numéros de ta liste personnelle (leurs appels bloqués n’envoient rien), tes contacts, ton nom, ton adresse e-mail ni ton identifiant publicitaire.</p>
   <p><strong>Pourquoi :</strong> voir comment l’application est utilisée et ajuster les listes de préfixes. <strong>Base légale :</strong> ton consentement, que tu peux retirer à tout moment.</p>
-  <p><strong>Où :</strong> ces données sont enregistrées dans Cloud Firestore, un service de Google (Firebase), sur des serveurs situés <mark>[région Firestore choisie, par exemple « en Europe »]</mark>. Google agit comme prestataire d’hébergement. Comme pour toute connexion internet, Google reçoit l’adresse IP de ton téléphone lors de l’envoi, par une connexion chiffrée.</p>
-  <p><strong>Combien de temps :</strong> <mark>[durée de conservation, par exemple 12 mois]</mark>, puis les données sont supprimées.</p>
-  <p><strong>Retrait de ton accord :</strong> quand tu désactives l’interrupteur, l’envoi s’arrête immédiatement et l’identifiant est effacé de ton téléphone. Les données déjà envoyées ne peuvent plus être reliées à ton téléphone puisque cet identifiant n’existe plus ; elles sont supprimées à la fin de la durée de conservation.</p>
-
+  <p><strong>Où :</strong> ces données sont hébergées par Google (Firebase) sur des serveurs situés <mark>[région Firestore choisie, par exemple « en Europe »]</mark>. Google agit comme prestataire d’hébergement. Comme pour toute connexion internet, Google reçoit l’adresse IP de ton téléphone lors de l’envoi, par une connexion chiffrée.</p>
+  <p><strong>Combien de temps :</strong> <mark>[durée pour les appels bloqués et les compteurs, par exemple 12 mois]</mark> pour les données de Firestore, et <mark>[2 ou 14 mois, selon ton réglage]</mark> pour celles d’Analytics, puis elles sont supprimées.</p>
+  <p><strong>Retrait de ton accord :</strong> quand tu désactives l’interrupteur, l’envoi et la collecte s’arrêtent immédiatement et l’identifiant est supprimé de ton téléphone. Les données déjà envoyées ne peuvent plus être reliées à ton téléphone ; elles sont supprimées à la fin de la durée de conservation.</p>
   <h2>Partage avec des tiers</h2>
   <p>Aucune donnée n’est vendue ni utilisée à des fins publicitaires. Les seules données qui quittent ton téléphone sont les statistiques anonymes décrites ci-dessus, si tu les as acceptées. Elles sont hébergées par Google (Firebase). L’application ne contient aucun outil publicitaire.</p>
 
